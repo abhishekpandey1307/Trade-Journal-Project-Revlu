@@ -1,0 +1,36 @@
+import { apiClient } from './client';
+
+export async function getTrades(params = {}, signal) {
+  const cleanParams = {};
+
+  if (params.page) cleanParams.page = params.page;
+  if (params.pageSize) cleanParams.pageSize = params.pageSize;
+  if (params.search?.trim()) cleanParams.search = params.search.trim();
+  if (params.side) cleanParams.side = params.side;
+  if (params.tag?.trim()) cleanParams.tag = params.tag.trim();
+  if (params.fromDate) cleanParams.fromDate = params.fromDate;
+  if (params.toDate) cleanParams.toDate = params.toDate;
+  if (params.sortBy) cleanParams.sortBy = params.sortBy;
+  if (params.sortOrder) cleanParams.sortOrder = params.sortOrder;
+
+  const { data } = await apiClient.get('/trades', {
+    params: cleanParams,
+    signal,
+  });
+  return data;
+}
+
+export async function createTrade(payload) {
+  const { data } = await apiClient.post('/trades', payload);
+  return data;
+}
+
+export async function updateTrade(id, payload) {
+  const { data } = await apiClient.patch(`/trades/${id}`, payload);
+  return data;
+}
+
+export async function deleteTrade(id) {
+  const { data } = await apiClient.delete(`/trades/${id}`);
+  return data;
+}

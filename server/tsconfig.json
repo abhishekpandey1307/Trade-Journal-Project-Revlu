@@ -11,6 +11,12 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "../shared"],
-  "exclude": ["node_modules", "dist"]
+  "include": [
+    "src",
+    "../shared"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

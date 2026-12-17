@@ -1,0 +1,20 @@
+import { Navigate, useNavigate } from 'react-router-dom';
+import type { AuthRequest } from '../../../shared/types';
+import { AuthForm } from '../components/AuthForm';
+import { useAuth } from '../context/AuthContext';
+
+export function SignupPage() {
+  const { user, signup } = useAuth();
+  const navigate = useNavigate();
+
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
+
+  const handleSignup = async (payload: AuthRequest) => {
+    await signup(payload);
+    navigate('/', { replace: true });
+  };
+
+  return <AuthForm mode="signup" onSubmit={handleSignup} />;
+}

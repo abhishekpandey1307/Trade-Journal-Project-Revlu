@@ -1,5 +1,6 @@
 import { LogOut, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { TradesPage } from '../pages/TradesPage';
 
 export function AppLayout() {
   const { user, logout } = useAuth();
@@ -30,12 +31,7 @@ export function AppLayout() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-8">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
-          <h1 className="text-xl font-semibold text-slate-900">Welcome to your Trade Journal</h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Authentication is active. Trade Management will be added in the next module.
-          </p>
-        </div>
+        <TradesPage />
       </main>
     </div>
   );

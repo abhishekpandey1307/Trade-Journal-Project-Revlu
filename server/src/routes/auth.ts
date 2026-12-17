@@ -4,6 +4,7 @@ import { env } from '../config/env.js';
 import { createAuthMiddleware, type AuthenticatedRequest } from '../middleware/auth.js';
 import { User, type IUser } from '../models/User.js';
 import { authPayloadSchema, hashPassword, signToken, verifyPassword } from '../utils/auth.js';
+import { formatZodErrors } from '../utils/validation.js';
 
 const router = Router();
 const requireAuth = createAuthMiddleware();
@@ -13,20 +14,6 @@ function toAuthUser(user: IUser): AuthUser {
     id: user._id.toString(),
     email: user.email,
     createdAt: user.createdAt.toISOString(),
-  };
-}
-
-function formatZodErrors(issues: { path: (string | number)[]; message: string }[]): ApiErrorResponse {
-  const fieldErrors: Record<string, string> = {};
-  for (const issue of issues) {
-    const field = String(issue.path[0] ?? '');
-    if (field && !fieldErrors[field]) {
-      fieldErrors[field] = issue.message;
-    }
-  }
-  return {
-    message: 'Please fix the highlighted fields',
-    fieldErrors,
   };
 }
 

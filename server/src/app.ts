@@ -3,6 +3,7 @@ import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import { env } from './config/env.js';
 import authRoutes from './routes/auth.js';
+import tradeRoutes from './routes/trades.js';
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/trades', tradeRoutes);
 
   app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
     void _next;

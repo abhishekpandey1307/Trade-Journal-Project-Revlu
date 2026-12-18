@@ -21,8 +21,8 @@ export function TradeFiltersBar({
   const hasActiveFilters = Boolean(search || side || tag || fromDate || toDate);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+    <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3">
         <div className="lg:col-span-2 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input

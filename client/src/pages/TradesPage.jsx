@@ -127,18 +127,18 @@ export function TradesPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Trades</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Trades</h1>
           <p className="text-sm text-slate-600">Record, search, and filter your trades.</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={isExporting || total === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isExporting ? (
               <>
@@ -156,7 +156,7 @@ export function TradesPage() {
           <button
             type="button"
             onClick={() => setIsAddOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 transition-colors"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Add Trade</span>
@@ -240,7 +240,113 @@ export function TradesPage() {
         </div>
       ) : (
         <>
-          <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto">
+          {/* Mobile card layout (< 768px) */}
+          <div className="md:hidden space-y-3">
+            {trades.map((trade) => {
+              const pnlCents = calculateTradePnlCents(trade);
+              const pnlClass =
+                pnlCents === null
+                  ? 'text-slate-400'
+                  : pnlCents > 0
+                    ? 'text-emerald-700 font-semibold'
+                    : pnlCents < 0
+                      ? 'text-rose-700 font-semibold'
+                      : 'text-slate-700 font-medium';
+
+              return (
+                <div
+                  key={trade.id}
+                  className="rounded-xl border border-slate-200 bg-white p-4 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-semibold text-slate-900 truncate">{trade.symbol}</span>
+                      <span
+                        className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium shrink-0 ${
+                          trade.side === 'BUY'
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-rose-50 text-rose-700'
+                        }`}
+                      >
+                        {trade.side}
+                      </span>
+                    </div>
+                    <span className={`text-sm shrink-0 ${pnlClass}`}>
+                      {pnlCents === null
+                        ? 'Open'
+                        : `${pnlCents > 0 ? '+' : ''}${formatMoneyFromCents(pnlCents)}`}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                    <div>
+                      <span className="text-slate-400">Entry: </span>
+                      <span className="font-medium text-slate-800">
+                        {formatMoneyFromCents(trade.entryPriceCents)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400">Exit: </span>
+                      <span className="font-medium text-slate-800">
+                        {trade.exitPriceCents !== null
+                          ? formatMoneyFromCents(trade.exitPriceCents)
+                          : 'Open'}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400">Qty: </span>
+                      <span className="font-medium text-slate-800">{trade.quantity}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-400">Date: </span>
+                      <span className="font-medium text-slate-800">
+                        {toDateInputValue(trade.entryDate)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {(trade.tags.length > 0 || trade.notes) && (
+                    <div className="space-y-1 text-xs text-slate-600 pt-1 border-t border-slate-100">
+                      {trade.tags.length > 0 && (
+                        <p className="truncate">
+                          <span className="text-slate-400">Tags: </span>
+                          {trade.tags.join(', ')}
+                        </p>
+                      )}
+                      {trade.notes && (
+                        <p className="truncate">
+                          <span className="text-slate-400">Notes: </span>
+                          {trade.notes}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setEditingTrade(trade)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeletingTrade(trade)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Tablet & Desktop table layout (>= 768px) */}
+          <div className="hidden md:block rounded-xl border border-slate-200 bg-white overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase text-slate-600">
                 <tr>

@@ -25,7 +25,7 @@ import { parseApiError } from '../api/errors';
 import * as tradesApi from '../api/tradesApi';
 import { formatMoneyFromCents } from '../utils/format';
 
-function StatCard({ label, value, tone = 'neutral' }) {
+function StatCard({ label, value, tone = 'neutral', className = '' }) {
   const toneClass =
     tone === 'positive'
       ? 'text-emerald-700'
@@ -34,9 +34,9 @@ function StatCard({ label, value, tone = 'neutral' }) {
         : 'text-slate-900';
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
+    <div className={`rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 ${className}`}>
       <p className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</p>
-      <p className={`mt-2 text-2xl font-bold ${toneClass}`}>{value}</p>
+      <p className={`mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold ${toneClass}`}>{value}</p>
     </div>
   );
 }
@@ -69,29 +69,29 @@ export function StatsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Statistics</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Statistics</h1>
           <p className="text-sm text-slate-600">
             Performance metrics and charts based on closed trades.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2">
           <input
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             aria-label="From date"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 sm:py-1.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
-          <span className="text-sm text-slate-500">to</span>
+          <span className="hidden sm:inline text-sm text-slate-500">to</span>
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             aria-label="To date"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-3 py-2 sm:py-1.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
           />
           {hasDateFilter && (
             <button
@@ -100,7 +100,7 @@ export function StatsPage() {
                 setFromDate('');
                 setToDate('');
               }}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 sm:py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Clear</span>
@@ -134,8 +134,9 @@ export function StatsPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
             <StatCard
+              className="col-span-2 sm:col-span-1"
               label="Total P&L"
               value={`${summary.totalPnlCents > 0 ? '+' : ''}${formatMoneyFromCents(summary.totalPnlCents)}`}
               tone={
@@ -160,15 +161,15 @@ export function StatsPage() {
             <StatCard label="Closed Trades" value={String(summary.closedTradesCount)} />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-4 h-4 text-emerald-700" />
                 <h2 className="text-base font-semibold text-slate-900">
                   Cumulative P&amp;L Over Time
                 </h2>
               </div>
-              <div className="h-72 w-full">
+              <div className="h-60 sm:h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={cumulativeData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -189,7 +190,7 @@ export function StatsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
                   <BarChart3 className="w-4 h-4 text-emerald-700" />
@@ -226,7 +227,7 @@ export function StatsPage() {
                 </div>
               </div>
 
-              <div className="h-72 w-full">
+              <div className="h-60 sm:h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={groupedData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

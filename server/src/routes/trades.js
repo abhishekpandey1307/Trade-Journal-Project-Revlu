@@ -3,6 +3,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import { createAuthMiddleware } from '../middleware/auth.js';
 import { TradeModel } from '../models/Trade.js';
+import { tradesToCsv } from '../utils/csv.js';
 import { buildTradeListPipeline, parseTradeQuery } from '../utils/tradeQuery.js';
 import { createTradeSchema, updateTradeSchema } from '../utils/tradeValidation.js';
 import { formatZodErrors } from '../utils/validation.js';
@@ -71,6 +72,22 @@ router.get('/stats', async (req, res) => {
     bySymbol: buildGroupedPnl(trades, 'symbol'),
     byTag: buildGroupedPnl(trades, 'tag'),
   });
+});
+
+router.get('/export', async (req, res) => {
+  const parsed = parseTradeQuery(req.query);
+  const pipeline = buildTradeListPipeline(req.userId, {
+    ...parsed,
+    page: 1,
+    pageSize: 10000,
+  });
+  const [result] = await TradeModel.aggregate(pipeline);
+  const docs = result?.items ?? [];
+  const csv = tradesToCsv(docs.map(toTradeDto));
+
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', 'attachment; filename="trades.csv"');
+  res.send(csv);
 });
 
 router.get('/', async (req, res) => {

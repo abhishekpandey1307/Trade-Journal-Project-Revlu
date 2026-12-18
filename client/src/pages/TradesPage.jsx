@@ -1,7 +1,7 @@
 // Main Trades page: loads paginated/filtered trades with React Query and opens Add, Edit, and Delete modals.
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertCircle, BookOpen, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
+import { AlertCircle, BookOpen, Download, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { parseApiError } from '../api/errors';
 import * as tradesApi from '../api/tradesApi';
 import { DeleteTradeModal } from '../components/DeleteTradeModal';
@@ -20,6 +20,7 @@ export function TradesPage() {
   const [editingTrade, setEditingTrade] = useState(null);
   const [deletingTrade, setDeletingTrade] = useState(null);
   const [actionError, setActionError] = useState(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
@@ -104,6 +105,26 @@ export function TradesPage() {
   const total = tradesQuery.data?.total ?? 0;
   const hasFilters = Boolean(debouncedSearch || side || debouncedTag || fromDate || toDate);
 
+  const handleExportCsv = async () => {
+    setActionError(null);
+    setIsExporting(true);
+    try {
+      const blob = await tradesApi.exportTradesCsv(queryParams);
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'trades.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      setActionError(parseApiError(error).message);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -112,14 +133,35 @@ export function TradesPage() {
           <p className="text-sm text-slate-600">Record, search, and filter your trades.</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setIsAddOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Trade</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            disabled={isExporting || total === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            {isExporting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Exporting...</span>
+              </>
+            ) : (
+              <>
+                <Download className="w-4 h-4" />
+                <span>Export CSV</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsAddOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Trade</span>
+          </button>
+        </div>
       </div>
 
       <TradeFiltersBar

@@ -1,11 +1,13 @@
-// API functions for fetching, creating, updating, and deleting trades using the shared apiClient.
+// API functions for fetching, creating, updating, deleting, and exporting trades using the shared apiClient.
 import { apiClient } from './client';
 
-export async function getTrades(params = {}, signal) {
+function buildTradeQueryParams(params = {}, includePagination = true) {
   const cleanParams = {};
 
-  if (params.page) cleanParams.page = params.page;
-  if (params.pageSize) cleanParams.pageSize = params.pageSize;
+  if (includePagination) {
+    if (params.page) cleanParams.page = params.page;
+    if (params.pageSize) cleanParams.pageSize = params.pageSize;
+  }
   if (params.search?.trim()) cleanParams.search = params.search.trim();
   if (params.side) cleanParams.side = params.side;
   if (params.tag?.trim()) cleanParams.tag = params.tag.trim();
@@ -14,9 +16,21 @@ export async function getTrades(params = {}, signal) {
   if (params.sortBy) cleanParams.sortBy = params.sortBy;
   if (params.sortOrder) cleanParams.sortOrder = params.sortOrder;
 
+  return cleanParams;
+}
+
+export async function getTrades(params = {}, signal) {
   const { data } = await apiClient.get('/trades', {
-    params: cleanParams,
+    params: buildTradeQueryParams(params, true),
     signal,
+  });
+  return data;
+}
+
+export async function exportTradesCsv(params = {}) {
+  const { data } = await apiClient.get('/trades/export', {
+    params: buildTradeQueryParams(params, false),
+    responseType: 'blob',
   });
   return data;
 }

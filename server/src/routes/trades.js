@@ -6,6 +6,11 @@ import { TradeModel } from '../models/Trade.js';
 import { buildTradeListPipeline, parseTradeQuery } from '../utils/tradeQuery.js';
 import { createTradeSchema, updateTradeSchema } from '../utils/tradeValidation.js';
 import { formatZodErrors } from '../utils/validation.js';
+import {
+  buildCumulativePnlSeries,
+  buildGroupedPnl,
+  calculateSummaryStats,
+} from '../../../shared/pnl.js';
 
 const router = Router();
 const requireAuth = createAuthMiddleware();
@@ -42,6 +47,31 @@ function normalizeTags(tags) {
   }
   return result;
 }
+
+router.get('/stats', async (req, res) => {
+  const parsed = parseTradeQuery(req.query);
+  const docs = await TradeModel.find({
+    userId: new mongoose.Types.ObjectId(req.userId),
+    isDeleted: false,
+  }).sort({ entryDate: 1, createdAt: 1 });
+
+  let trades = docs.map(toTradeDto);
+  if (parsed.fromDate || parsed.toDate) {
+    trades = trades.filter((trade) => {
+      const effectiveTime = Date.parse(trade.exitDate || trade.entryDate);
+      if (parsed.fromDate && effectiveTime < parsed.fromDate.getTime()) return false;
+      if (parsed.toDate && effectiveTime > parsed.toDate.getTime()) return false;
+      return true;
+    });
+  }
+
+  res.json({
+    summary: calculateSummaryStats(trades),
+    cumulativeSeries: buildCumulativePnlSeries(trades),
+    bySymbol: buildGroupedPnl(trades, 'symbol'),
+    byTag: buildGroupedPnl(trades, 'tag'),
+  });
+});
 
 router.get('/', async (req, res) => {
   const parsed = parseTradeQuery(req.query);

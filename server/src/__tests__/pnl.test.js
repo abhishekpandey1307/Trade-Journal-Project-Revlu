@@ -1,6 +1,12 @@
 // Unit tests for the shared P&L module (profit, loss, open trades, rounding, and summary stats).
 import { describe, expect, it } from 'vitest';
-import { calculateSummaryStats, calculateTradePnlCents, isClosedTrade } from '../../../shared/pnl.js';
+import {
+  buildCumulativePnlSeries,
+  buildGroupedPnl,
+  calculateSummaryStats,
+  calculateTradePnlCents,
+  isClosedTrade,
+} from '../../../shared/pnl.js';
 
 describe('shared P&L engine', () => {
   it('detects open vs closed trades', () => {
@@ -118,5 +124,92 @@ describe('shared P&L engine', () => {
       averageWinCents: 0,
       averageLossCents: 0,
     });
+  });
+
+  it('builds chronological cumulative P&L series excluding open trades', () => {
+    const trades = [
+      {
+        symbol: 'TCS',
+        side: 'BUY',
+        entryPriceCents: 10000,
+        exitPriceCents: 11000,
+        quantity: 2,
+        entryDate: '2026-12-05T00:00:00.000Z',
+        exitDate: '2026-12-06T00:00:00.000Z',
+      },
+      {
+        symbol: 'INFY',
+        side: 'BUY',
+        entryPriceCents: 10000,
+        exitPriceCents: 12000,
+        quantity: 1,
+        entryDate: '2026-12-01T00:00:00.000Z',
+        exitDate: '2026-12-02T00:00:00.000Z',
+      },
+      {
+        symbol: 'OPEN',
+        side: 'BUY',
+        entryPriceCents: 10000,
+        exitPriceCents: null,
+        quantity: 5,
+        entryDate: '2026-12-03T00:00:00.000Z',
+      },
+    ];
+
+    const series = buildCumulativePnlSeries(trades);
+    expect(series).toEqual([
+      {
+        date: '2026-12-02',
+        symbol: 'INFY',
+        tradePnlCents: 2000,
+        cumulativePnlCents: 2000,
+      },
+      {
+        date: '2026-12-06',
+        symbol: 'TCS',
+        tradePnlCents: 2000,
+        cumulativePnlCents: 4000,
+      },
+    ]);
+  });
+
+  it('groups P&L by symbol and by tag', () => {
+    const trades = [
+      {
+        symbol: 'AAPL',
+        side: 'BUY',
+        entryPriceCents: 10000,
+        exitPriceCents: 12000,
+        quantity: 1,
+        tags: ['breakout', 'momentum'],
+      },
+      {
+        symbol: 'AAPL',
+        side: 'BUY',
+        entryPriceCents: 10000,
+        exitPriceCents: 9500,
+        quantity: 1,
+        tags: ['breakout'],
+      },
+      {
+        symbol: 'TSLA',
+        side: 'SELL',
+        entryPriceCents: 20000,
+        exitPriceCents: 19000,
+        quantity: 1,
+        tags: [],
+      },
+    ];
+
+    expect(buildGroupedPnl(trades, 'symbol')).toEqual([
+      { label: 'AAPL', pnlCents: 1500, tradesCount: 2 },
+      { label: 'TSLA', pnlCents: 1000, tradesCount: 1 },
+    ]);
+
+    expect(buildGroupedPnl(trades, 'tag')).toEqual([
+      { label: 'momentum', pnlCents: 2000, tradesCount: 1 },
+      { label: 'breakout', pnlCents: 1500, tradesCount: 2 },
+      { label: 'untagged', pnlCents: 1000, tradesCount: 1 },
+    ]);
   });
 });

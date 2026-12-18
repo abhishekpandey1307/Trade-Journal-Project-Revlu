@@ -74,3 +74,57 @@ export function calculateSummaryStats(trades) {
     averageLossCents,
   };
 }
+
+/**
+ * Build chronological cumulative P&L data points for closed trades.
+ */
+export function buildCumulativePnlSeries(trades) {
+  const closed = trades
+    .map((trade) => ({
+      trade,
+      pnlCents: calculateTradePnlCents(trade),
+      sortTime: Date.parse(trade.exitDate || trade.entryDate) || 0,
+    }))
+    .filter((item) => item.pnlCents !== null)
+    .sort((a, b) => a.sortTime - b.sortTime);
+
+  let runningTotal = 0;
+  return closed.map(({ trade, pnlCents }) => {
+    runningTotal += pnlCents;
+    const rawDate = trade.exitDate || trade.entryDate;
+    return {
+      date: typeof rawDate === 'string' ? rawDate.slice(0, 10) : new Date(rawDate).toISOString().slice(0, 10),
+      symbol: trade.symbol,
+      tradePnlCents: pnlCents,
+      cumulativePnlCents: runningTotal,
+    };
+  });
+}
+
+/**
+ * Aggregate closed trade P&L grouped by 'symbol' or 'tag'.
+ */
+export function buildGroupedPnl(trades, groupBy = 'symbol') {
+  const groups = new Map();
+
+  for (const trade of trades) {
+    const pnlCents = calculateTradePnlCents(trade);
+    if (pnlCents === null) continue;
+
+    const keys =
+      groupBy === 'tag'
+        ? trade.tags && trade.tags.length > 0
+          ? trade.tags
+          : ['untagged']
+        : [trade.symbol];
+
+    for (const key of keys) {
+      const current = groups.get(key) ?? { label: key, pnlCents: 0, tradesCount: 0 };
+      current.pnlCents += pnlCents;
+      current.tradesCount += 1;
+      groups.set(key, current);
+    }
+  }
+
+  return Array.from(groups.values()).sort((a, b) => b.pnlCents - a.pnlCents);
+}

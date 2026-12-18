@@ -35,3 +35,15 @@ export async function deleteTrade(id) {
   const { data } = await apiClient.delete(`/trades/${id}`);
   return data;
 }
+
+export async function getTradeStats({ fromDate, toDate } = {}, signal) {
+  const params = {};
+  if (fromDate) params.fromDate = fromDate;
+  if (toDate) params.toDate = toDate;
+
+  const { data } = await apiClient.get('/trades/stats', {
+    params,
+    signal,
+  });
+  return data;
+}

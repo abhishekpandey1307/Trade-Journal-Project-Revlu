@@ -54,7 +54,10 @@ export function TradesPage() {
   const createMutation = useMutation({
     mutationFn: (payload) => tradesApi.createTrade(payload),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['trades'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['trades'] }),
+        queryClient.invalidateQueries({ queryKey: ['trade-stats'] }),
+      ]);
       setIsAddOpen(false);
     },
   });
@@ -62,7 +65,10 @@ export function TradesPage() {
   const updateMutation = useMutation({
     mutationFn: ({ id, payload }) => tradesApi.updateTrade(id, payload),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['trades'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['trades'] }),
+        queryClient.invalidateQueries({ queryKey: ['trade-stats'] }),
+      ]);
       setEditingTrade(null);
     },
   });
@@ -70,7 +76,10 @@ export function TradesPage() {
   const deleteMutation = useMutation({
     mutationFn: (id) => tradesApi.deleteTrade(id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['trades'] });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['trades'] }),
+        queryClient.invalidateQueries({ queryKey: ['trade-stats'] }),
+      ]);
       setDeletingTrade(null);
       setActionError(null);
     },

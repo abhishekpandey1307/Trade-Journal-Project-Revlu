@@ -1,3 +1,4 @@
+// Connects Mongoose to the MongoDB Atlas database using MONGODB_URI.
 import mongoose from 'mongoose';
 import { env } from './env.js';
 

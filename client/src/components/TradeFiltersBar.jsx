@@ -1,3 +1,4 @@
+// Filter and sort bar for searching trades by symbol, side, tag, date range, and sort order.
 import { ArrowUpDown, RotateCcw, Search } from 'lucide-react';
 
 export function TradeFiltersBar({

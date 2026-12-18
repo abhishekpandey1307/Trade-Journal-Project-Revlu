@@ -1,3 +1,4 @@
+// Signup page that connects AuthForm to AuthContext.signup and redirects home on success.
 import { Navigate, useNavigate } from 'react-router-dom';
 import { AuthForm } from '../components/AuthForm';
 import { useAuth } from '../context/AuthContext';

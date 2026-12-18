@@ -1,3 +1,4 @@
+// Main Trades page: loads paginated/filtered trades with React Query and opens Add, Edit, and Delete modals.
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, BookOpen, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';

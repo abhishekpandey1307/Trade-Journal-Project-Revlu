@@ -1,3 +1,4 @@
+// Parses search, filter, sort, and pagination query params and builds the MongoDB aggregation pipeline.
 import { Types } from 'mongoose';
 
 const DEFAULT_PAGE = 1;

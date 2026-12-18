@@ -1,3 +1,4 @@
+// MongoDB schema and model for trades (prices stored in integer paise/cents + soft-delete flag).
 import mongoose, { Schema } from 'mongoose';
 
 const tradeSchema = new Schema(

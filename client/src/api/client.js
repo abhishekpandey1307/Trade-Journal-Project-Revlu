@@ -1,3 +1,4 @@
+// Single Axios messenger for the app: attaches the JWT token to requests and logs out on 401 errors.
 import axios from 'axios';
 
 const TOKEN_STORAGE_KEY = 'trade_journal_token';

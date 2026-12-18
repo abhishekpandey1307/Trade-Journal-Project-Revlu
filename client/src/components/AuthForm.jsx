@@ -1,3 +1,4 @@
+// Reusable Login and Signup form with required markers, live validation after first submit, and error display.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, Loader2, LogIn, TrendingUp, UserPlus } from 'lucide-react';

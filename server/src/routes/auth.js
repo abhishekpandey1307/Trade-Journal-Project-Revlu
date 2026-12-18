@@ -1,3 +1,4 @@
+// Auth API routes: handles user signup, login, and fetching the logged-in user (/me).
 import { Router } from 'express';
 import { env } from '../config/env.js';
 import { createAuthMiddleware } from '../middleware/auth.js';

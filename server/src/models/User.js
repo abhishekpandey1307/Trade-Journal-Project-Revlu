@@ -1,3 +1,4 @@
+// MongoDB schema and model for user accounts (email and hashed password).
 import mongoose, { Schema } from 'mongoose';
 
 const userSchema = new Schema(

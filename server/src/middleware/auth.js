@@ -1,3 +1,4 @@
+// Protects private routes by checking the Bearer JWT token and attaching req.userId.
 import { env } from '../config/env.js';
 import { verifyToken } from '../utils/auth.js';
 

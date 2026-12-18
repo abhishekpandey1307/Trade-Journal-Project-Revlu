@@ -1,3 +1,4 @@
+// Main page shell with top navbar (app title, user email, Log out button) and page content.
 import { LogOut, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { TradesPage } from '../pages/TradesPage';

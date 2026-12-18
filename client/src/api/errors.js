@@ -1,3 +1,4 @@
+// Converts API and network errors into a simple message and field-level error map for forms.
 import axios from 'axios';
 
 /** Convert any API or network error into user-friendly text and optional field errors. */

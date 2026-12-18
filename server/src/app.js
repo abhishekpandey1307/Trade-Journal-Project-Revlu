@@ -1,3 +1,4 @@
+// Creates the Express app, configures CORS and JSON parsing, and mounts /api/auth and /api/trades.
 import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';

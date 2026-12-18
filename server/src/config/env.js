@@ -1,3 +1,4 @@
+// Loads .env variables and checks that required secrets (MONGODB_URI, JWT_SECRET) are present.
 import dotenv from 'dotenv';
 
 dotenv.config();

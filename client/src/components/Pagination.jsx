@@ -1,3 +1,4 @@
+// Pager footer with Previous/Next buttons and total trade count display.
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function Pagination({ page, pageSize, total, isDisabled = false, onPageChange }) {

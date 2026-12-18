@@ -1,3 +1,4 @@
+// Server entry point: connects to MongoDB Atlas and starts the Express HTTP server.
 import { createApp } from './app.js';
 import { connectDatabase } from './config/db.js';
 import { env } from './config/env.js';

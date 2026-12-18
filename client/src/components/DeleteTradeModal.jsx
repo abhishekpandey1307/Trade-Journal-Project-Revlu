@@ -1,3 +1,4 @@
+// Confirmation popup asking the user to confirm before soft-deleting a trade.
 import { Loader2, Trash2, X } from 'lucide-react';
 
 export function DeleteTradeModal({ trade, isDeleting, onCancel, onConfirm }) {

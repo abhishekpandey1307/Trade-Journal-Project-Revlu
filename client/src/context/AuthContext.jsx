@@ -1,3 +1,4 @@
+// Holds the logged-in user state, restores session on refresh, and provides login, signup, and logout.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import * as authApi from '../api/authApi';
@@ -14,7 +15,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(() => Boolean(getStoredToken()));
   const navigate = useNavigate();
-
+ 
   const logout = useCallback(() => {
     clearStoredToken();
     setUser(null);

@@ -1,3 +1,4 @@
+// Auth helpers: password hashing/checking (bcrypt), JWT token sign/verify, and email/password validation.
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';

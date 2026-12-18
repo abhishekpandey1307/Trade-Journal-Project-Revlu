@@ -1,3 +1,4 @@
+// Zod validation rules for creating and updating trades (prices, quantity, and dates).
 import { z } from 'zod';
 
 const validDateString = z

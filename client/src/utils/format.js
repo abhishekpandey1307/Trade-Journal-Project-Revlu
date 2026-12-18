@@ -1,3 +1,4 @@
+// Converts prices to/from integer paise/cents and formats currency and dates for display.
 /** Format integer paise/cents as currency string only at display time. */
 export function formatMoneyFromCents(cents) {
   const value = cents / 100;

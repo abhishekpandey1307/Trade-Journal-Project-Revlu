@@ -1,3 +1,4 @@
+// Turns Zod validation errors into a clean { message, fieldErrors } object for the frontend.
 /** Convert Zod validation issues into a standard error payload with fieldErrors. */
 export function formatZodErrors(issues) {
   const fieldErrors = {};

@@ -1,3 +1,4 @@
+// Trade API routes: list (with search/filter/sort/pagination), create, update, and soft-delete trades.
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { createAuthMiddleware } from '../middleware/auth.js';

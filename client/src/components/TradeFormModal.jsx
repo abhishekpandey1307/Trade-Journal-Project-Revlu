@@ -1,3 +1,4 @@
+// Popup modal form for adding a new trade or editing an existing trade with live validation.
 import { useState } from 'react';
 import { AlertCircle, Loader2, Save, X } from 'lucide-react';
 import { parseApiError } from '../api/errors';

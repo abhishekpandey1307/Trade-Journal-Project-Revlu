@@ -1,3 +1,4 @@
+// Gatekeeper component that redirects unauthenticated users to /login and shows a loader while checking session.
 import { Navigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';

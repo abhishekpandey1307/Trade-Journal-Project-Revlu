@@ -1,3 +1,4 @@
+// API functions for user authentication (signup, login, and getMe) using the shared apiClient.
 import { apiClient } from './client';
 
 export async function signup(payload) {

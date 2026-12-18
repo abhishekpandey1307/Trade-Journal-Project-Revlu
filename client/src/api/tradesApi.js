@@ -1,3 +1,4 @@
+// API functions for fetching, creating, updating, and deleting trades using the shared apiClient.
 import { apiClient } from './client';
 
 export async function getTrades(params = {}, signal) {

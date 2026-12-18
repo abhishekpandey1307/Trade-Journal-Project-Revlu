@@ -111,18 +111,22 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
     }
   };
 
+  const inputClass =
+    'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600';
+  const labelClass = 'block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1';
+
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-lg p-4 sm:p-6 my-auto">
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-4 sm:p-6 my-auto">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
             {isEditing ? 'Edit Trade' : 'Add Trade'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             disabled={isSaving}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50"
           >
             <X className="w-4 h-4" />
             <span>Close</span>
@@ -142,7 +146,7 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="symbol" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="symbol" className={labelClass}>
                 Symbol <span className="text-red-600">*</span>
               </label>
               <input
@@ -151,33 +155,35 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.symbol}
                 onChange={(e) => updateField('symbol', e.target.value)}
                 placeholder="RELIANCE or AAPL"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase placeholder:normal-case placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={`${inputClass} uppercase placeholder:normal-case`}
               />
               {fieldErrors.symbol && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.symbol}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.symbol}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="side" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="side" className={labelClass}>
                 Side <span className="text-red-600">*</span>
               </label>
               <select
                 id="side"
                 value={values.side}
                 onChange={(e) => updateField('side', e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               >
                 <option value="BUY">Buy</option>
                 <option value="SELL">Sell</option>
               </select>
-              {fieldErrors.side && <p className="mt-1 text-xs text-red-600">{fieldErrors.side}</p>}
+              {fieldErrors.side && (
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.side}</p>
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label htmlFor="entryPrice" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="entryPrice" className={labelClass}>
                 Entry Price <span className="text-red-600">*</span>
               </label>
               <input
@@ -187,15 +193,17 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.entryPrice}
                 onChange={(e) => updateField('entryPrice', e.target.value)}
                 placeholder="2500.50"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               />
               {fieldErrors.entryPriceCents && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.entryPriceCents}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                  {fieldErrors.entryPriceCents}
+                </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="exitPrice" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="exitPrice" className={labelClass}>
                 Exit Price
               </label>
               <input
@@ -205,15 +213,17 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.exitPrice}
                 onChange={(e) => updateField('exitPrice', e.target.value)}
                 placeholder="2620.00 (optional)"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               />
               {fieldErrors.exitPriceCents && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.exitPriceCents}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                  {fieldErrors.exitPriceCents}
+                </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="quantity" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="quantity" className={labelClass}>
                 Quantity <span className="text-red-600">*</span>
               </label>
               <input
@@ -223,17 +233,19 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.quantity}
                 onChange={(e) => updateField('quantity', e.target.value)}
                 placeholder="10"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               />
               {fieldErrors.quantity && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.quantity}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                  {fieldErrors.quantity}
+                </p>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="entryDate" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="entryDate" className={labelClass}>
                 Entry Date <span className="text-red-600">*</span>
               </label>
               <input
@@ -242,15 +254,17 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.entryDate}
                 onChange={(e) => updateField('entryDate', e.target.value)}
                 placeholder="YYYY-MM-DD"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               />
               {fieldErrors.entryDate && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.entryDate}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                  {fieldErrors.entryDate}
+                </p>
               )}
             </div>
 
             <div>
-              <label htmlFor="exitDate" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="exitDate" className={labelClass}>
                 Exit Date
               </label>
               <input
@@ -259,16 +273,18 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
                 value={values.exitDate}
                 onChange={(e) => updateField('exitDate', e.target.value)}
                 placeholder="YYYY-MM-DD"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                className={inputClass}
               />
               {fieldErrors.exitDate && (
-                <p className="mt-1 text-xs text-red-600">{fieldErrors.exitDate}</p>
+                <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                  {fieldErrors.exitDate}
+                </p>
               )}
             </div>
           </div>
 
           <div>
-            <label htmlFor="tags" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="tags" className={labelClass}>
               Tags
             </label>
             <input
@@ -277,13 +293,15 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
               value={values.tags}
               onChange={(e) => updateField('tags', e.target.value)}
               placeholder="breakout, swing (comma separated)"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+              className={inputClass}
             />
-            {fieldErrors.tags && <p className="mt-1 text-xs text-red-600">{fieldErrors.tags}</p>}
+            {fieldErrors.tags && (
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.tags}</p>
+            )}
           </div>
 
           <div>
-            <label htmlFor="notes" className="block text-sm font-medium text-slate-700 mb-1">
+            <label htmlFor="notes" className={labelClass}>
               Notes
             </label>
             <textarea
@@ -292,9 +310,11 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
               value={values.notes}
               onChange={(e) => updateField('notes', e.target.value)}
               placeholder="Setup reason, target, or lessons learned..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+              className={inputClass}
             />
-            {fieldErrors.notes && <p className="mt-1 text-xs text-red-600">{fieldErrors.notes}</p>}
+            {fieldErrors.notes && (
+              <p className="mt-1 text-xs text-red-600 dark:text-red-400">{fieldErrors.notes}</p>
+            )}
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-3 pt-2">
@@ -302,7 +322,7 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
               type="button"
               onClick={onClose}
               disabled={isSaving}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 sm:py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 sm:py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50"
             >
               <X className="w-4 h-4" />
               <span>Cancel</span>

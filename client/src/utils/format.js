@@ -30,3 +30,12 @@ export function toDateInputValue(isoDate) {
   if (!isoDate) return '';
   return isoDate.slice(0, 10);
 }
+
+/** Return a time-of-day greeting personalized with the user's email handle. */
+export function getUserGreeting(email) {
+  const hour = new Date().getHours();
+  const timeGreeting =
+    hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const rawName = email ? email.split('@')[0] : '';
+  return rawName ? `${timeGreeting}, ${rawName}` : `${timeGreeting}, Trader`;
+}

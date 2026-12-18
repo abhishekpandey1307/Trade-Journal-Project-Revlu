@@ -20,8 +20,11 @@ export function TradeFiltersBar({
 }) {
   const hasActiveFilters = Boolean(search || side || tag || fromDate || toDate);
 
+  const inputClass =
+    'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600';
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 space-y-3">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 sm:p-4 space-y-3 shadow-xs">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3">
         <div className="lg:col-span-2 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -31,7 +34,7 @@ export function TradeFiltersBar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search symbol (e.g. AAPL)"
             aria-label="Search by symbol"
-            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className={`${inputClass} pl-9`}
           />
         </div>
 
@@ -40,7 +43,7 @@ export function TradeFiltersBar({
             value={side}
             onChange={(e) => onSideChange(e.target.value)}
             aria-label="Filter by side"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className={inputClass}
           >
             <option value="">All sides</option>
             <option value="BUY">Buy</option>
@@ -55,7 +58,7 @@ export function TradeFiltersBar({
             onChange={(e) => onTagChange(e.target.value)}
             placeholder="Tag (e.g. breakout)"
             aria-label="Filter by tag"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className={inputClass}
           />
         </div>
 
@@ -65,7 +68,7 @@ export function TradeFiltersBar({
             value={fromDate}
             onChange={(e) => onFromDateChange(e.target.value)}
             aria-label="From date"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className={inputClass}
           />
         </div>
 
@@ -75,14 +78,14 @@ export function TradeFiltersBar({
             value={toDate}
             onChange={(e) => onToDateChange(e.target.value)}
             aria-label="To date"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className={inputClass}
           />
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
             <ArrowUpDown className="w-3.5 h-3.5" />
             <span>Sort by:</span>
           </span>
@@ -90,7 +93,7 @@ export function TradeFiltersBar({
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value)}
             aria-label="Sort field"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white focus:border-emerald-600 focus:outline-none"
+            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:border-emerald-600 focus:outline-none"
           >
             <option value="date">Entry Date</option>
             <option value="pnl">P&amp;L</option>
@@ -99,7 +102,7 @@ export function TradeFiltersBar({
             value={sortOrder}
             onChange={(e) => onSortOrderChange(e.target.value)}
             aria-label="Sort order"
-            className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white focus:border-emerald-600 focus:outline-none"
+            className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:border-emerald-600 focus:outline-none"
           >
             <option value="desc">{sortBy === 'pnl' ? 'Highest first' : 'Newest first'}</option>
             <option value="asc">{sortBy === 'pnl' ? 'Lowest first' : 'Oldest first'}</option>
@@ -110,7 +113,7 @@ export function TradeFiltersBar({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Clear filters</span>

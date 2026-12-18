@@ -1,2 +1,2 @@
-// Shared JavaScript modules (P&L calculation helpers will be added in Module 5)
-export {};
+// Re-exports shared helpers used by both client and server.
+export { isClosedTrade, calculateTradePnlCents, calculateSummaryStats } from './pnl.js';

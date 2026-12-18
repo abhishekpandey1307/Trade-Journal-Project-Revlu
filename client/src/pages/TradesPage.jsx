@@ -10,6 +10,7 @@ import { TradeFiltersBar } from '../components/TradeFiltersBar';
 import { TradeFormModal } from '../components/TradeFormModal';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { formatMoneyFromCents, toDateInputValue } from '../utils/format';
+import { calculateTradePnlCents } from '../../../shared/pnl';
 
 const PAGE_SIZE = 20;
 
@@ -197,6 +198,7 @@ export function TradesPage() {
                   <th className="px-4 py-3 whitespace-nowrap">Entry</th>
                   <th className="px-4 py-3 whitespace-nowrap">Exit</th>
                   <th className="px-4 py-3 whitespace-nowrap">Qty</th>
+                  <th className="px-4 py-3 whitespace-nowrap">P&amp;L</th>
                   <th className="px-4 py-3 whitespace-nowrap">Entry Date</th>
                   <th className="px-4 py-3 whitespace-nowrap">Tags</th>
                   <th className="px-4 py-3 whitespace-nowrap">Notes</th>
@@ -204,68 +206,85 @@ export function TradesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {trades.map((trade) => (
-                  <tr key={trade.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">
-                      {trade.symbol}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      <span
-                        className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
-                          trade.side === 'BUY'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-rose-50 text-rose-700'
-                        }`}
+                {trades.map((trade) => {
+                  const pnlCents = calculateTradePnlCents(trade);
+                  const pnlClass =
+                    pnlCents === null
+                      ? 'text-slate-400'
+                      : pnlCents > 0
+                        ? 'text-emerald-700 font-medium'
+                        : pnlCents < 0
+                          ? 'text-rose-700 font-medium'
+                          : 'text-slate-700';
+
+                  return (
+                    <tr key={trade.id} className="hover:bg-slate-50">
+                      <td className="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">
+                        {trade.symbol}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span
+                          className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                            trade.side === 'BUY'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-rose-50 text-rose-700'
+                          }`}
+                        >
+                          {trade.side}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        {formatMoneyFromCents(trade.entryPriceCents)}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        {trade.exitPriceCents !== null
+                          ? formatMoneyFromCents(trade.exitPriceCents)
+                          : 'Open'}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">{trade.quantity}</td>
+                      <td className={`px-4 py-3 whitespace-nowrap ${pnlClass}`}>
+                        {pnlCents === null
+                          ? 'Open'
+                          : `${pnlCents > 0 ? '+' : ''}${formatMoneyFromCents(pnlCents)}`}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        {toDateInputValue(trade.entryDate)}
+                      </td>
+                      <td
+                        className="px-4 py-3 max-w-[140px] truncate whitespace-nowrap text-slate-600"
+                        title={trade.tags.join(', ')}
                       >
-                        {trade.side}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {formatMoneyFromCents(trade.entryPriceCents)}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {trade.exitPriceCents !== null
-                        ? formatMoneyFromCents(trade.exitPriceCents)
-                        : 'Open'}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">{trade.quantity}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">
-                      {toDateInputValue(trade.entryDate)}
-                    </td>
-                    <td
-                      className="px-4 py-3 max-w-[140px] truncate whitespace-nowrap text-slate-600"
-                      title={trade.tags.join(', ')}
-                    >
-                      {trade.tags.length > 0 ? trade.tags.join(', ') : '—'}
-                    </td>
-                    <td
-                      className="px-4 py-3 max-w-[180px] truncate whitespace-nowrap text-slate-600"
-                      title={trade.notes}
-                    >
-                      {trade.notes || '—'}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap text-right">
-                      <div className="inline-flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setEditingTrade(trade)}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                          <span>Edit</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingTrade(trade)}
-                          className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                        {trade.tags.length > 0 ? trade.tags.join(', ') : '—'}
+                      </td>
+                      <td
+                        className="px-4 py-3 max-w-[180px] truncate whitespace-nowrap text-slate-600"
+                        title={trade.notes}
+                      >
+                        {trade.notes || '—'}
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setEditingTrade(trade)}
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setDeletingTrade(trade)}
+                            className="inline-flex items-center gap-1 rounded-md border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

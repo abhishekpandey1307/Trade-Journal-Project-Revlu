@@ -31,6 +31,11 @@ function formatCentsPlain(cents) {
   return (cents / 100).toFixed(2);
 }
 
+function formatTimestamp(isoDate) {
+  if (!isoDate) return '';
+  return isoDate.slice(0, 16).replace('T', ' ');
+}
+
 /** Convert an array of trade DTOs into a CSV string with header row. */
 export function tradesToCsv(trades) {
   const rows = [CSV_HEADERS.join(',')];
@@ -44,8 +49,8 @@ export function tradesToCsv(trades) {
       formatCentsPlain(trade.exitPriceCents),
       trade.quantity,
       pnlCents === null ? '' : formatCentsPlain(pnlCents),
-      trade.entryDate ? trade.entryDate.slice(0, 10) : '',
-      trade.exitDate ? trade.exitDate.slice(0, 10) : '',
+      formatTimestamp(trade.entryDate),
+      formatTimestamp(trade.exitDate),
       (trade.tags ?? []).join('; '),
       trade.notes ?? '',
     ];

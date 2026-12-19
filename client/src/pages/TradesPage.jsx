@@ -11,7 +11,7 @@ import { TradeFormModal } from '../components/TradeFormModal';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { formatMoneyFromCents, getUserGreeting, toDateInputValue } from '../utils/format';
+import { formatDateTimeDisplay, formatMoneyFromCents, getUserGreeting } from '../utils/format';
 import { calculateTradePnlCents } from '../../../shared/pnl';
 
 const PAGE_SIZE = 20;
@@ -318,9 +318,9 @@ export function TradesPage() {
                       </span>
                     </div>
                     <div>
-                      <span className="text-slate-400 dark:text-slate-500">Date: </span>
+                      <span className="text-slate-400 dark:text-slate-500">Time: </span>
                       <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {toDateInputValue(trade.entryDate)}
+                        {formatDateTimeDisplay(trade.entryDate)}
                       </span>
                     </div>
                   </div>
@@ -376,7 +376,7 @@ export function TradesPage() {
                   <th className="px-4 py-3.5 whitespace-nowrap">Exit</th>
                   <th className="px-4 py-3.5 whitespace-nowrap">Qty</th>
                   <th className="px-4 py-3.5 whitespace-nowrap">P&amp;L</th>
-                  <th className="px-4 py-3.5 whitespace-nowrap">Entry Date</th>
+                  <th className="px-4 py-3.5 whitespace-nowrap">Entry Time</th>
                   <th className="px-4 py-3.5 whitespace-nowrap">Tags</th>
                   <th className="px-4 py-3.5 whitespace-nowrap">Notes</th>
                   <th className="px-4 py-3.5 whitespace-nowrap text-right">Actions</th>
@@ -432,7 +432,7 @@ export function TradesPage() {
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap tabular-nums text-slate-600 dark:text-slate-400">
-                        {toDateInputValue(trade.entryDate)}
+                        {formatDateTimeDisplay(trade.entryDate)}
                       </td>
                       <td
                         className="px-4 py-3 max-w-[140px] truncate whitespace-nowrap text-slate-600 dark:text-slate-400"

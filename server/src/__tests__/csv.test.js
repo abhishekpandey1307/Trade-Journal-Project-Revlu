@@ -42,8 +42,8 @@ describe('csv export utils', () => {
       'Symbol,Side,Entry Price,Exit Price,Quantity,P&L,Entry Date,Exit Date,Tags,Notes',
     );
     expect(lines[1]).toBe(
-      'RELIANCE,BUY,2500.50,2600.50,2,200.00,2026-12-10,2026-12-12,breakout; swing,"Good, clean ""breakout"""',
+      'RELIANCE,BUY,2500.50,2600.50,2,200.00,2026-12-10 00:00,2026-12-12 00:00,breakout; swing,"Good, clean ""breakout"""',
     );
-    expect(lines[2]).toBe('AAPL,SELL,150.00,,1,,2026-12-15,,,');
+    expect(lines[2]).toBe('AAPL,SELL,150.00,,1,,2026-12-15 00:00,,,');
   });
 });

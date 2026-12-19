@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { AlertCircle, Loader2, Save, X } from 'lucide-react';
 import { parseApiError } from '../api/errors';
-import { centsToInputString, parseDecimalToCents, toDateInputValue } from '../utils/format';
+import { centsToInputString, parseDecimalToCents, toDateTimeInputValue } from '../utils/format';
 
 function validateForm(values) {
   const errors = {};
@@ -33,11 +33,15 @@ function validateForm(values) {
   }
 
   if (!values.entryDate) {
-    errors.entryDate = 'Entry date is required';
+    errors.entryDate = 'Entry date & time is required';
   }
 
-  if (values.entryDate && values.exitDate && values.exitDate < values.entryDate) {
-    errors.exitDate = 'Exit date cannot be before entry date';
+  if (
+    values.entryDate &&
+    values.exitDate &&
+    Date.parse(values.exitDate) < Date.parse(values.entryDate)
+  ) {
+    errors.exitDate = 'Exit time cannot be before entry time';
   }
 
   return errors;
@@ -50,8 +54,8 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
     entryPrice: initialTrade ? centsToInputString(initialTrade.entryPriceCents) : '',
     exitPrice: initialTrade ? centsToInputString(initialTrade.exitPriceCents) : '',
     quantity: initialTrade ? String(initialTrade.quantity) : '',
-    entryDate: initialTrade ? toDateInputValue(initialTrade.entryDate) : '',
-    exitDate: initialTrade ? toDateInputValue(initialTrade.exitDate) : '',
+    entryDate: initialTrade ? toDateTimeInputValue(initialTrade.entryDate) : '',
+    exitDate: initialTrade ? toDateTimeInputValue(initialTrade.exitDate) : '',
     tags: initialTrade ? initialTrade.tags.join(', ') : '',
     notes: initialTrade?.notes ?? '',
   }));
@@ -94,8 +98,8 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
       entryPriceCents,
       exitPriceCents,
       quantity: Number(values.quantity),
-      entryDate: values.entryDate,
-      exitDate: values.exitDate || null,
+      entryDate: new Date(values.entryDate).toISOString(),
+      exitDate: values.exitDate ? new Date(values.exitDate).toISOString() : null,
       tags,
       notes: values.notes.trim(),
     };
@@ -246,14 +250,14 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="entryDate" className={labelClass}>
-                Entry Date <span className="text-red-600">*</span>
+                Entry Date &amp; Time <span className="text-red-600">*</span>
               </label>
               <input
                 id="entryDate"
-                type="date"
+                type="datetime-local"
                 value={values.entryDate}
                 onChange={(e) => updateField('entryDate', e.target.value)}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD HH:MM"
                 className={inputClass}
               />
               {fieldErrors.entryDate && (
@@ -265,14 +269,14 @@ export function TradeFormModal({ initialTrade, isSaving, onClose, onSubmit }) {
 
             <div>
               <label htmlFor="exitDate" className={labelClass}>
-                Exit Date
+                Exit Date &amp; Time
               </label>
               <input
                 id="exitDate"
-                type="date"
+                type="datetime-local"
                 value={values.exitDate}
                 onChange={(e) => updateField('exitDate', e.target.value)}
-                placeholder="YYYY-MM-DD"
+                placeholder="YYYY-MM-DD HH:MM"
                 className={inputClass}
               />
               {fieldErrors.exitDate && (

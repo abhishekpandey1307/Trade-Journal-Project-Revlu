@@ -31,6 +31,24 @@ export function toDateInputValue(isoDate) {
   return isoDate.slice(0, 10);
 }
 
+/** Format an ISO date string as YYYY-MM-DDTHH:mm (local time) for datetime-local inputs. */
+export function toDateTimeInputValue(isoDate) {
+  if (!isoDate) return '';
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** Format an ISO date string as readable local date and time (e.g. "2026-12-18 18:16"). */
+export function formatDateTimeDisplay(isoDate) {
+  if (!isoDate) return '';
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 /** Return a time-of-day greeting personalized with the user's email handle. */
 export function getUserGreeting(email) {
   const hour = new Date().getHours();
